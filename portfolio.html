@@ -1,0 +1,1666 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Portfolio - Shanmuga Priya</title>
+
+    
+
+    <!-- Font Awesome -->
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    
+
+    <!-- Google Fonts -->
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Cinzel:wght@700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+    
+
+    <!-- LINK TO YOUR EXISTING CSS FOLDER -->
+
+    <link rel="stylesheet" href="css/style.css">
+
+
+
+    <!-- PAGE SPECIFIC STYLES -->
+
+    <style>
+
+        .portfolio-section {
+
+            padding: 12rem 9% 5rem;
+
+            min-height: 100vh;
+
+        }
+
+
+
+        .section-header {
+
+            text-align: center;
+
+            margin-bottom: 6rem;
+
+        }
+
+
+
+        .section-header h1 {
+
+            font-size: 8rem; 
+
+            font-family: 'Cinzel', serif;
+
+            color: var(--main-color);
+
+            text-shadow: 0 0 15px rgba(0, 238, 255, 0.4);
+
+            animation: fadeInDown 1s ease forwards;
+
+        }
+
+
+
+        /* 2. CORRECTION: Smaller Description Box */
+
+        .section-header p {
+
+            font-size: 1.6rem; /* Slightly reduced for better fit */
+
+            color: rgba(255,255,255,0.7);
+
+            margin: 1rem auto 0;
+
+            max-width: 800px; /* Limits width so it doesn't stretch too far */
+
+            line-height: 1.6;
+
+            animation: fadeInUp 1s ease forwards 0.3s;
+
+            opacity: 0;
+
+        }
+
+
+
+        /* --- 1. SKILLS SECTION --- */
+
+        .skills-wrapper {
+
+            display: flex;
+
+            gap: 5rem;
+
+            flex-wrap: wrap;
+
+            margin-bottom: 10rem;
+
+        }
+
+
+
+        .skills-column {
+
+            flex: 1;
+
+            min-width: 350px;
+
+            background: var(--glass-bg);
+
+            padding: 3.5rem; 
+
+            border-radius: 1.5rem;
+
+            border: 1px solid rgba(255,255,255,0.1);
+
+            animation: zoomIn 1s ease forwards;
+
+        }
+
+
+
+        .skills-column h3 { 
+
+            text-align: center; 
+
+            font-size: 3.5rem; 
+
+            margin-bottom: 2.5rem; 
+
+            color: #fff;
+
+            border-bottom: 2px solid var(--main-color);
+
+            padding-bottom: 1rem;
+
+            display: inline-block;
+
+        }
+
+
+
+        /* Linear Bars (Technical) */
+
+        .skill-box {
+
+            margin-bottom: 2.5rem;
+
+        }
+
+
+
+        .skill-info {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            margin-bottom: 1rem;
+
+        }
+
+
+
+        .skill-info p {
+
+            font-size: 1.8rem; 
+
+            font-weight: 600;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 15px;
+
+        }
+
+        
+
+        .skill-info i { color: var(--main-color); font-size: 2rem; }
+
+
+
+        .progress-line {
+
+            width: 100%;
+
+            height: 15px; 
+
+            background: rgba(255,255,255,0.1);
+
+            border-radius: 10px;
+
+            position: relative;
+
+            overflow: hidden;
+
+        }
+
+
+
+        .progress-line span {
+
+            display: block;
+
+            height: 100%;
+
+            background: var(--main-color);
+
+            border-radius: 10px;
+
+            width: 0%; 
+
+            animation: loadBar 2s ease forwards;
+
+            box-shadow: 0 0 10px var(--main-color);
+
+        }
+
+
+
+        /* Circular Bars (Professional) */
+
+        .prof-skills-grid {
+
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 4rem;
+
+            text-align: center;
+
+        }
+
+
+
+        .circular-skill {
+
+            display: flex;
+
+            flex-direction: column;
+
+            align-items: center;
+
+        }
+
+
+
+        .circle-box {
+
+            position: relative;
+
+            width: 160px; 
+
+            height: 160px;
+
+            border-radius: 50%;
+
+            background: conic-gradient(var(--main-color) var(--deg), #2a2a2a 0deg);
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            margin-bottom: 1.5rem;
+
+            box-shadow: 0 0 15px rgba(0,0,0,0.5);
+
+            animation: spinIn 1.5s ease-out forwards;
+
+        }
+
+
+
+        .circle-box::before {
+
+            content: '';
+
+            position: absolute;
+
+            width: 130px; 
+
+            height: 130px;
+
+            background: #0b0f19; 
+
+            border-radius: 50%;
+
+        }
+
+
+
+        .circle-box span {
+
+            position: relative;
+
+            font-size: 2.5rem; 
+
+            font-weight: 700;
+
+            color: #fff;
+
+        }
+
+        
+
+        .circular-skill p {
+
+            font-size: 1.8rem; 
+
+            font-weight: 600;
+
+        }
+
+
+
+        /* --- 2. PROJECTS SECTION --- */
+
+        .projects-wrapper {
+
+            display: grid;
+
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+
+            gap: 4rem;
+
+            margin-bottom: 10rem;
+
+        }
+
+
+
+        /* 1. CORRECTION: Accurate Frame Size for Projects */
+
+        .project-card {
+
+            background: var(--glass-bg);
+
+            border-radius: 1.5rem;
+
+            overflow: hidden;
+
+            border: 1px solid rgba(255,255,255,0.1);
+
+            position: relative;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+
+            /* Use a fixed aspect ratio or height that fits images nicely */
+
+            height: 300px; /* Reduced slightly to not be "too big" */
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            background-color: #000; 
+
+        }
+
+
+
+        .project-card:hover {
+
+            transform: translateY(-10px);
+
+            border-color: var(--main-color);
+
+            box-shadow: 0 0 20px rgba(0, 238, 255, 0.2);
+
+        }
+
+
+
+        .project-img {
+
+            width: 100%;
+
+            height: 100%;
+
+            /* 'cover' fills the frame perfectly without empty space, cropping if needed */
+
+            /* 'contain' shows full image but might leave empty space. 'cover' is usually best for "accurate frame" look */
+
+            object-fit: cover; 
+
+            transition: 0.5s;
+
+        }
+
+
+
+        .project-card:hover .project-img {
+
+            transform: scale(1.1); 
+
+            opacity: 0.3;
+
+        }
+
+
+
+        .project-overlay {
+
+            position: absolute;
+
+            top: 0; left: 0; width: 100%; height: 100%;
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: center;
+
+            align-items: center;
+
+            opacity: 0;
+
+            transition: 0.3s;
+
+            padding: 2rem;
+
+            text-align: center;
+
+            pointer-events: none; 
+
+        }
+
+
+
+        .project-card:hover .project-overlay {
+
+            opacity: 1;
+
+            pointer-events: auto; 
+
+        }
+
+
+
+        .project-title {
+
+            font-size: 2.2rem; 
+
+            color: var(--main-color);
+
+            font-weight: 700;
+
+            margin-bottom: 1.5rem;
+
+            transform: translateY(20px);
+
+            transition: 0.3s;
+
+            line-height: 1.3;
+
+        }
+
+
+
+        .view-btn {
+
+            padding: 1rem 2.5rem;
+
+            background: transparent;
+
+            border: 2px solid var(--main-color);
+
+            color: #fff;
+
+            border-radius: 2rem;
+
+            font-weight: 600;
+
+            font-size: 1.4rem; 
+
+            transition: 0.3s;
+
+            transform: translateY(20px);
+
+            cursor: pointer;
+
+        }
+
+
+
+        .view-btn:hover {
+
+            background: var(--main-color);
+
+            color: #000;
+
+        }
+
+
+
+        .project-card:hover .project-title,
+
+        .project-card:hover .view-btn {
+
+            transform: translateY(0);
+
+        }
+
+
+
+        /* --- MODAL (POPUP) --- */
+
+        .modal {
+
+            display: none; 
+
+            position: fixed;
+
+            z-index: 2000; 
+
+            left: 0; top: 0;
+
+            width: 100%; height: 100%;
+
+            background-color: rgba(0,0,0,0.9);
+
+            overflow: auto;
+
+            backdrop-filter: blur(5px);
+
+        }
+
+
+
+        .modal-content {
+
+            background: #1c2335;
+
+            margin: 5% auto;
+
+            padding: 5rem;
+
+            border: 1px solid var(--main-color);
+
+            border-radius: 1.5rem;
+
+            width: 85%;
+
+            max-width: 1000px;
+
+            position: relative;
+
+            animation: zoomIn 0.3s;
+
+            color: #fff;
+
+        }
+
+
+
+        .close-modal {
+
+            position: absolute;
+
+            top: 2rem; right: 2.5rem;
+
+            font-size: 3rem;
+
+            color: #aaa;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+
+        }
+
+
+
+        .close-modal:hover { color: var(--main-color); }
+
+
+
+        .modal-header h2 { 
+
+            font-family: 'Cinzel', serif; 
+
+            color: var(--main-color); 
+
+            margin-bottom: 2.5rem; 
+
+            font-size: 3.5rem; 
+
+        } 
+
+        
+
+        .modal-body p { 
+
+            font-size: 1.6rem; 
+
+            line-height: 1.8; 
+
+            margin-bottom: 1.5rem; 
+
+            color: #ddd; 
+
+            text-align: justify; 
+
+        } 
+
+        
+
+        .modal-body h4 { 
+
+            color: var(--main-color); 
+
+            margin-top: 2.5rem; 
+
+            margin-bottom: 1rem; 
+
+            font-size: 2rem; 
+
+        } 
+
+        
+
+        .modal-body ul { margin-left: 2rem; margin-bottom: 2rem; }
+
+        
+
+        .modal-body li { 
+
+            margin-bottom: 1rem; 
+
+            color: #ccc; 
+
+            font-size: 1.5rem; 
+
+        }
+
+
+
+        .modal-btn {
+
+            display: inline-block;
+
+            margin-top: 3rem;
+
+            padding: 1.5rem 4rem;
+
+            background: var(--main-color);
+
+            color: #000;
+
+            border-radius: 2rem;
+
+            font-weight: bold;
+
+            font-size: 1.5rem; 
+
+            text-decoration: none;
+
+            transition: 0.3s;
+
+        }
+
+        .modal-btn:hover { box-shadow: 0 0 15px var(--main-color); }
+
+
+
+        /* --- 3. ACTIVITIES SECTION --- */
+
+        .activities-wrapper {
+
+            display: flex;
+
+            gap: 5rem;
+
+            background: rgba(255,255,255,0.02);
+
+            padding: 4rem;
+
+            border-radius: 2rem;
+
+            border: 1px solid rgba(255,255,255,0.05);
+
+        }
+
+
+
+        .act-list {
+
+            flex: 1;
+
+            max-height: 550px;
+
+            overflow-y: auto;
+
+            padding-right: 1.5rem;
+
+        }
+
+
+
+        .act-list ul {
+
+            list-style-type: disc; /* Bullet points */
+
+            padding-left: 2rem;
+
+        }
+
+
+
+        .act-list li {
+
+            padding: 1.2rem 0;
+
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+
+            font-size: 1.6rem;
+
+            color: #ccc;
+
+            transition: 0.3s;
+
+            line-height: 1.6;
+
+            
+
+            font-family: 'Playfair Display', serif; 
+
+            letter-spacing: 0.5px;
+
+        }
+
+
+
+        .act-list li:hover { color: var(--main-color); background: rgba(255,255,255,0.02); padding-left: 1rem; }
+
+
+
+        .act-slideshow {
+
+            flex: 1;
+
+            position: relative;
+
+            height: 550px;
+
+            border-radius: 1.5rem;
+
+            overflow: hidden;
+
+            border: 2px solid var(--main-color);
+
+        }
+
+
+
+        .slide-img {
+
+            width: 100%;
+
+            height: 100%;
+
+            object-fit: cover; /* Cover ensures image fills box without distortion */
+
+            position: absolute;
+
+            top: 0; left: 0;
+
+            opacity: 0;
+
+            transition: opacity 1s ease-in-out;
+
+        }
+
+
+
+        .slide-img.active { opacity: 1; }
+
+       /* --- 4. ACHIEVEMENTS SECTION --- */
+        .achievements-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 3rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .achievement-card {
+            background: var(--glass-bg); /* Use glass-bg variable or rgba(11, 15, 25, 0.85) */
+            background-color: #fff; /* White background as in the image provided */
+            padding: 3rem;
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05); /* Subtle shadow for white bg */
+            /* Override to dark mode friendly if preferred, or stick to image white style */
+            /* Let's stick to the dark theme glassmorphism to match the site */
+            background: rgba(255, 255, 255, 0.03); 
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: none;
+        }
+        
+        .achievement-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--main-color);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .ach-icon {
+            font-size: 4rem;
+            color: #9c27b0; /* Purple color from image */
+            min-width: 80px;
+            text-align: center;
+        }
+
+        .ach-content h3 {
+            font-size: 2rem;
+            color: #fff; /* White text for dark mode */
+            margin-bottom: 1rem;
+            font-family: 'Cinzel', serif;
+        }
+
+        .ach-content p {
+            font-size: 1.4rem;
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.6;
+        }
+
+        /* Animations */
+
+        @keyframes fadeInDown { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: translateY(0); } }
+
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+        @keyframes zoomIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+
+        @keyframes loadBar { from { width: 0; } }
+
+        @keyframes spinIn { from { transform: rotate(-90deg) scale(0.8); opacity: 0; } to { transform: rotate(0deg) scale(1); opacity: 1; } }
+
+
+
+        /* Responsive */
+
+        @media (max-width: 991px) {
+
+            .activities-wrapper { flex-direction: column-reverse; }
+
+            .act-slideshow { height: 350px; }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+
+
+    <!-- HEADER / NAVIGATION BAR -->
+
+    <header class="header">
+
+        <a href="index.html" class="logo">My Professional Profile</a>
+
+        <i class="fas fa-bars" id="menu-icon"></i>
+
+        <nav class="navbar">
+
+            <a href="index.html">Home</a>
+
+            <a href="biodata.html">Biodata</a>
+
+            <a href="portfolio.html" class="active">Portfolio</a>
+
+            <a href="video.html">Video</a>
+
+            <a href="comments.html">Comments</a>
+
+        </nav>
+
+    </header>
+
+
+
+    <section class="portfolio-section">
+
+        
+
+        <div class="section-header">
+
+            <h1>My Portfolio</h1>
+
+            <p>A comprehensive showcase of my technical proficiency, creative projects, and leadership journey.</p>
+
+        </div>
+
+
+
+        <!-- 1. SKILLS SECTION -->
+
+        <div class="skills-wrapper">
+
+            <!-- Technical Skills (Linear) -->
+
+            <div class="skills-column">
+
+                <h3>Technical Skills</h3>
+
+                <br>
+
+                <div class="skill-box">
+
+                    <div class="skill-info"><p><i class="fab fa-html5"></i> HTML5</p><p>90%</p></div>
+
+                    <div class="progress-line"><span style="width: 90%;"></span></div>
+
+                </div>
+
+                <div class="skill-box">
+
+                    <div class="skill-info"><p><i class="fab fa-css3-alt"></i> CSS</p><p>90%</p></div>
+
+                    <div class="progress-line"><span style="width: 90%;"></span></div>
+
+                </div>
+
+                <div class="skill-box">
+
+                    <div class="skill-info"><p><i class="fab fa-js"></i> JavaScript</p><p>70%</p></div>
+
+                    <div class="progress-line"><span style="width: 70%;"></span></div>
+
+                </div>
+
+                <div class="skill-box">
+
+                    <div class="skill-info"><p><i class="fas fa-database"></i> Hadoop</p><p>50%</p></div>
+
+                    <div class="progress-line"><span style="width: 50%;"></span></div>
+
+                </div>
+
+                <div class="skill-box">
+
+                    <div class="skill-info"><p><i class="fas fa-chart-bar"></i> Visualization</p><p>60%</p></div>
+
+                    <div class="progress-line"><span style="width: 60%;"></span></div>
+
+                </div>
+
+                <div class="skill-box">
+
+                    <div class="skill-info"><p><i class="fas fa-video"></i> Video & Audio Editing</p><p>65%</p></div>
+
+                    <div class="progress-line"><span style="width: 65%;"></span></div>
+
+                </div>
+
+                <div class="skill-box">
+
+                    <div class="skill-info"><p><i class="fas fa-search-dollar"></i> Analysis Tools</p><p>85%</p></div>
+
+                    <div class="progress-line"><span style="width: 85%;"></span></div>
+
+                </div>
+
+                <div class="skill-box">
+
+                    <div class="skill-info"><p><i class="fas fa-server"></i> Database Management</p><p>55%</p></div>
+
+                    <div class="progress-line"><span style="width: 55%;"></span></div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Professional Skills (Circular) -->
+
+            <div class="skills-column">
+
+                <h3>Professional Skills</h3>
+
+                <br>
+
+                <div class="prof-skills-grid">
+
+                    <div class="circular-skill">
+
+                        <div class="circle-box" style="--deg: 324deg;"><span>90%</span></div>
+
+                        <p>Team Work</p>
+
+                    </div>
+
+                    <div class="circular-skill">
+
+                        <div class="circle-box" style="--deg: 288deg;"><span>80%</span></div>
+
+                        <p>Creativity</p>
+
+                    </div>
+
+                    <div class="circular-skill">
+
+                        <div class="circle-box" style="--deg: 270deg;"><span>75%</span></div>
+
+                        <p>Project Management</p>
+
+                    </div>
+
+                    <div class="circular-skill">
+
+                        <div class="circle-box" style="--deg: 306deg;"><span>85%</span></div>
+
+                        <p>Communication</p>
+
+                    </div>
+
+                    <div class="circular-skill">
+
+                        <div class="circle-box" style="--deg: 342deg;"><span>95%</span></div>
+
+                        <p>Adaptability</p>
+
+                    </div>
+
+                    <div class="circular-skill">
+
+                        <div class="circle-box" style="--deg: 342deg;"><span>95%</span></div>
+
+                        <p>Productivity</p>
+
+                    </div>
+
+                    <div class="circular-skill">
+
+                        <div class="circle-box" style="--deg: 324deg;"><span>90%</span></div>
+
+                        <p>Reliability</p>
+
+                    </div>
+
+                    <div class="circular-skill">
+
+                        <div class="circle-box" style="--deg: 306deg;"><span>85%</span></div>
+
+                        <p>Problem Solving</p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- 2. PROJECTS SECTION -->
+
+        <h2 style="text-align:center; margin-bottom: 3rem; font-family:'Cinzel', serif; color:var(--main-color); font-size: 3rem;">My Projects</h2>
+
+        <div class="projects-wrapper">
+
+            
+
+            <!-- Project 1 -->
+
+            <div class="project-card" onclick="openModal('modal1')">
+
+                <img src="images/2D.png" alt="2D Animation" class="project-img" onerror="this.src='https://via.placeholder.com/400x300/000/fff?text=2D+Animation'">
+
+                <div class="project-overlay">
+
+                    <h3 class="project-title">2D Interactive OpenGL Scene</h3>
+
+                    <button class="view-btn" onclick="openModal('modal1')">View Details</button>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Project 2 -->
+
+            <div class="project-card" onclick="openModal('modal2')">
+
+                <img src="images/OOP.png" alt="Airline System" class="project-img" onerror="this.src='https://via.placeholder.com/400x300/000/fff?text=Airline+System'">
+
+                <div class="project-overlay">
+
+                    <h3 class="project-title">Airline Reservation System</h3>
+
+                    <button class="view-btn" onclick="openModal('modal2')">View Details</button>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Project 3 -->
+
+            <div class="project-card" onclick="openModal('modal3')">
+
+                <img src="images/MWB.png" alt="Personal Page" class="project-img" onerror="this.src='https://via.placeholder.com/400x300/000/fff?text=Personal+Web'">
+
+                <div class="project-overlay">
+
+                    <h3 class="project-title">Personal Page Development</h3>
+
+                    <button class="view-btn" onclick="openModal('modal3')">View Details</button>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Project 4 -->
+
+            <div class="project-card" onclick="openModal('modal4')">
+
+                <img src="images/Statistic.png" alt="Case Study" class="project-img" onerror="this.src='https://via.placeholder.com/400x300/000/fff?text=Case+Study'">
+
+                <div class="project-overlay">
+
+                    <h3 class="project-title">Laptop Pricing Analysis</h3>
+
+                    <button class="view-btn" onclick="openModal('modal4')">View Details</button>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Project 5 -->
+
+            <div class="project-card" onclick="openModal('modal5')">
+
+                <img src="images/MM.png" alt="E-Book" class="project-img" onerror="this.src='https://via.placeholder.com/400x300/000/fff?text=E-Book'">
+
+                <div class="project-overlay">
+
+                    <h3 class="project-title">Interactive Multimedia E-Book</h3>
+
+                    <button class="view-btn" onclick="openModal('modal5')">View Details</button>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Project 6 -->
+
+            <div class="project-card" onclick="openModal('modal6')">
+
+                <img src="images/Big data.png" alt="Hackathon" class="project-img" onerror="this.src='https://via.placeholder.com/400x300/000/fff?text=Hackathon'">
+
+                <div class="project-overlay">
+
+                    <h3 class="project-title">Big Data Sentiment Analysis</h3>
+
+                    <button class="view-btn" onclick="openModal('modal6')">View Details</button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- 3. ACTIVITIES SECTION -->
+
+        <h2 style="text-align:center; margin-bottom: 3rem; font-family:'Cinzel', serif; color:var(--main-color); font-size: 3rem;">Activities & Involvement</h2>
+
+        <div class="activities-wrapper">
+
+            <!-- Left: List -->
+
+            <div class="act-list">
+
+                <ul>
+
+                    <li>SEKRETARIAT EXCO KEBAJIKAN PMFKI SESI 2023/2024</li>
+
+                    <li>KETUA EXCO KEBAJIKAN PMFKI SESI 2024/2025</li>
+
+                    <li>KETUA EXCO KEBAJIKAN PMFKI SESI 2025/2026</li>
+
+                    <li>PSM MSM KE-30</li>
+
+                    <li>PSM MSM KE-31</li>
+
+                    <li>JAWATANKUASA PILIHAN RAYA KAMPUS UMSKAL SESI 2025/2026</li>
+
+                    <li>AJK PROTOKOL TAMU GADANG 2023</li>
+
+                    <li>EXCO PROTOKOL ICF 2025</li>
+
+                    <li>EXCO PROTOKOL THALA PONGAL 2025</li>
+
+                    <li>EXCO MULTIMEDIA ICF 2024</li>
+
+                    <li>AJK URUSETIA KBSA 2024</li>
+
+                    <li>EXCO KEBAJIKAN SEKWIM SESI 2024/2025</li>
+
+                    <li>PENGARAH PROGRAM FOODBANK FKI 2024 & 2025 & 2026</li>
+
+                    <li>AJK URUSETIA FKI NIGHT 2024</li>
+
+                    <li>AJK URUSETIA FKI FAMILY DAY 2024</li>
+
+                    <li>EXCO PROTOKOL DEEPAVALI NIGHT 2024</li>
+
+                    <li>AJK PROTOKOL PIALA DEKAN 2025</li>
+
+                    <li>AJK PROTOKOL FKI NIGHT 2026</li>
+
+                </ul>
+
+            </div>
+
+
+
+            <!-- Right: Slideshow with 11 Pictures -->
+
+            <div class="act-slideshow">
+
+                <!-- 3. CORRECTION: Added 11 Images -->
+
+                <img src="images/p1.jpeg" class="slide-img active" onerror="this.src='https://via.placeholder.com/600x400/111/fff?text=Activity+1'">
+
+                <img src="images/p2.jpeg" class="slide-img" onerror="this.src='https://via.placeholder.com/600x400/222/fff?text=Activity+2'">
+
+                <img src="images/p3.jpeg" class="slide-img" onerror="this.src='https://via.placeholder.com/600x400/333/fff?text=Activity+3'">
+
+                <img src="images/p4.jpeg" class="slide-img" onerror="this.src='https://via.placeholder.com/600x400/444/fff?text=Activity+4'">
+
+                <img src="images/p5.jpeg" class="slide-img" onerror="this.src='https://via.placeholder.com/600x400/555/fff?text=Activity+5'">
+
+                <img src="images/p6.jpeg" class="slide-img" onerror="this.src='https://via.placeholder.com/600x400/666/fff?text=Activity+6'">
+
+                <img src="images/p7.jpeg" class="slide-img" onerror="this.src='https://via.placeholder.com/600x400/777/fff?text=Activity+7'">
+
+                <img src="images/p8.jpeg" class="slide-img" onerror="this.src='https://via.placeholder.com/600x400/888/fff?text=Activity+8'">
+
+                <img src="images/p9.jpeg" class="slide-img" onerror="this.src='https://via.placeholder.com/600x400/999/fff?text=Activity+9'">
+
+                <img src="images/p10.jpeg" class="slide-img" onerror="this.src='https://via.placeholder.com/600x400/aaa/fff?text=Activity+10'">
+
+                <img src="images/p11.jpeg" class="slide-img" onerror="this.src='https://via.placeholder.com/600x400/bbb/fff?text=Activity+11'">
+
+            </div>
+
+        </div>
+
+        <!-- 4. ACHIEVEMENTS SECTION -->
+        <h2 style="text-align:center; margin-bottom: 3rem; font-family:'Cinzel', serif; color:var(--main-color); font-size: 3rem;">Achievements & Certifications</h2>
+        <div class="achievements-wrapper">
+            
+            <!-- Achievement 1 -->
+            <div class="achievement-card">
+                <div class="ach-icon">
+                    <i class="fas fa-trophy"></i>
+                </div>
+                <div class="ach-content">
+                    <h3>Dean's List Award</h3>
+                    <p>Earned the Dean's List Award for academic excellence (2023/2024) and (2024/2025) </p>
+                </div>
+            </div>
+
+            <!-- Achievement 2 -->
+            <div class="achievement-card">
+                <div class="ach-icon">
+                    <i class="fas fa-globe-asia"></i>
+                </div>
+                <div class="ach-content">
+                    <h3>Tech Exchange Program</h3>
+                    <p>Selected Delegate, IT Visit Tech Exchange Program | Universitas Diponegoro (UNDIP), Indonesia.<br>
+                    Chosen as a student representative following a competitive selection process to participate in an international technical exchange program in Semarang. Engaged in cross-border knowledge sharing regarding IT practices and emerging technologies.</p>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- MODALS (Hidden by default) -->
+
+    <!-- Modal 1 -->
+
+    <div id="modal1" class="modal">
+
+        <div class="modal-content">
+
+            <span class="close-modal" onclick="closeModal('modal1')">&times;</span>
+
+            <div class="modal-header"><h2>2D Interactive OpenGL Scene</h2></div>
+
+            <div class="modal-body">
+
+                <p>This project is a C++ application utilizing the OpenGL (GLUT) library to demonstrate fundamental computer graphics concepts. The application renders a 2D graphical scene featuring a resizable green background and two distinct architectural styles: a wireframe house rendered using GL_LINES and a filled, multi-colored house using GL_QUADS and GL_TRIANGLES.</p>
+
+                <p>The project features dynamic elements including:</p>
+
+                <ul>
+
+                    <li>Animation: Clouds that automatically traverse the screen using timer-based updates.</li>
+
+                    <li>User Interaction: A controllable skateboard object that responds to keyboard input (Left/Right Arrow keys) for real-time movement.</li>
+
+                </ul>
+
+                <a href="https://drive.google.com/file/d/1d-VdJ-W1-TSkiyaaKfgRNtTXmJglIZvi/view?usp=drive_link" target="_blank" class="modal-btn">View Project</a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- Modal 2 -->
+
+    <div id="modal2" class="modal">
+
+        <div class="modal-content">
+
+            <span class="close-modal" onclick="closeModal('modal2')">&times;</span>
+
+            <div class="modal-header"><h2>Airline Reservation System</h2></div>
+
+            <div class="modal-body">
+
+                <p>I developed a GUI-based desktop application designed to streamline the flight booking process for customers. The system allows users to search for flights, manage reservations, and input passenger details through a user-friendly interface. This project was built to demonstrate Object-Oriented Programming (OOP) principles such as inheritance, composition, and event handling.</p>
+
+                <h4>Key Features</h4>
+
+                <ul>
+
+                    <li>User Authentication: Secure Login and Registration forms to manage user access.</li>
+
+                    <li>Flight Search Engine: Users can filter flights by "One-way" or "Round-trip," select origin/destination (e.g., Kuala Lumpur to Penang), and choose travel dates.</li>
+
+                    <li>Dynamic Booking System: The application automatically calculates ticket prices based on the number of adults and children.</li>
+
+                    <li>Booking Confirmation: Generates a unique booking number and displays a summary of the reservation upon completion.</li>
+
+                </ul>
+
+                <h4>Technical Stack</h4>
+
+                <ul>
+
+                    <li>Language: Java</li>
+
+                    <li>GUI Framework: Java Swing (javax.swing).</li>
+
+                    <li>Concepts Applied: Inheritance (extends JFrame), Event Handling (ActionListener), and Exception Handling.</li>
+
+                </ul>
+
+                <a href="https://drive.google.com/file/d/17-EJ04W5c6d6jVLDKvPNBBn8Aj_WUNIk/view?usp=drive_link" target="_blank" class="modal-btn">View Project</a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- Modal 3 -->
+
+    <div id="modal3" class="modal">
+
+        <div class="modal-content">
+
+            <span class="close-modal" onclick="closeModal('modal3')">&times;</span>
+
+            <div class="modal-header"><h2>Personal Page Development</h2></div>
+
+            <div class="modal-body">
+
+                <p><strong>Objective:</strong> To apply web programming skills in developing a visually appealing and functional personal webpage.</p>
+
+                <h4>Features</h4>
+
+                <ul>
+
+                    <li>Structure: A 5-page layout including a Homepage, Biodata, Portfolio, Video page, and Feedback form.</li>
+
+                    <li>Technology: Built with HTML, CSS, and JavaScript with a focus on responsive design for various devices.</li>
+
+                    <li>Multimedia: Integrates flash animation, images, and video to enhance visual appeal.</li>
+
+                </ul>
+
+                <a href="YOUR_GOOGLE_DRIVE_LINK_HERE" target="_blank" class="modal-btn">View Project</a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- Modal 4 -->
+
+    <div id="modal4" class="modal">
+
+        <div class="modal-content">
+
+            <span class="close-modal" onclick="closeModal('modal4')">&times;</span>
+
+            <div class="modal-header"><h2>Statistical Analysis of Laptop Pricing Factors</h2></div>
+
+            <div class="modal-body">
+
+                <p>This case study explores the factors influencing laptop pricing in the modern market. Using a dataset of over 1,300 entries, our group conducted a comprehensive statistical analysis to determine how variables such as RAM, CPU, screen resolution, and weight impact the final cost of a device.</p>
+
+                <h4>Methodology & Analysis</h4>
+
+                <ul>
+
+                    <li>Descriptive Statistics: Analyzed central tendencies (mean, median) and distribution shapes (skewness, kurtosis) for quantitative variables like Price, Inches, and Weight.</li>
+
+                    <li>Inferential Statistics: Applied One-Way ANOVA (Analysis of Variance) and Post Hoc tests to identify significant price differences across various laptop categories, such as Gaming, Ultrabooks, and Notebooks.</li>
+
+                    <li>Data Visualization: Created Pivot Tables and charts (Bar graphs, Pie charts, Line graphs) to visualize the distribution of brands, operating systems, and hardware specifications.</li>
+
+                </ul>
+
+                <p><strong>Key Findings:</strong> The study concluded that technical specifications, particularly Screen Resolution, RAM size, and CPU type, have a statistically significant effect on laptop prices.</p>
+
+                <a href="https://drive.google.com/file/d/1_U3JZOSGtsV5N0N8ehSASFZnd47ewApp/view?usp=drive_link" target="_blank" class="modal-btn">View Project</a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- Modal 5 -->
+
+    <div id="modal5" class="modal">
+
+        <div class="modal-content">
+
+            <span class="close-modal" onclick="closeModal('modal5')">&times;</span>
+
+            <div class="modal-header"><h2>Interactive Multimedia E-Book for FKI</h2></div>
+
+            <div class="modal-body">
+
+                <p>This project involved designing and developing an interactive e-book to promote the Bachelor of Information Technology with Honours (Multimedia Technology) program at the Faculty of Computing and Informatics (FKI), Universiti Malaysia Sabah (UMS). The e-book serves as a comprehensive guide for prospective students, parents, and educators.</p>
+
+                <h4>Key Features</h4>
+
+                <ul>
+
+                    <li>Dual Format Accessibility: The e-book was created in both HTML (flipbook) and PDF formats. The HTML version features a 3D page-flipping effect, hyperlinks, and multimedia integration.</li>
+
+                    <li>Structured Content: Organized into clear sections like Program Description, Entry Requirements, Course Structure, Career Prospects, etc.</li>
+
+                    <li>Visual Design Principles: Incorporates Unity, Emphasis, and Perceptual Forces to enhance readability.</li>
+
+                    <li>Target Audience Focus: Tailored for pre-university graduates, diploma holders, and parents.</li>
+
+                </ul>
+
+                <h4>My Role (Group Member)</h4>
+
+                <ul>
+
+                    <li>Content Development: Gathered and organized program information.</li>
+
+                    <li>Design & Layout: Contributed to the e-book's theme and visual structure.</li>
+
+                    <li>Chapter Drafting: Drafted specific chapters ensuring accuracy.</li>
+
+                    <li>Report Writing: Collaborated on the final project report.</li>
+
+                </ul>
+
+                <h4>Tools Used</h4>
+
+                <p>Heyzine Flipbooks, Adobe Photoshop, Illustrator.</p>
+
+                <p><strong>Outcome:</strong> The final product effectively communicates the value of the Multimedia Technology program, serving as a powerful promotional tool.</p>
+
+                <a href="https://heyzine.com/flip-book/369af38a74.html" target="_blank" class="modal-btn">View E-Book</a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- Modal 6 -->
+
+    <div id="modal6" class="modal">
+
+        <div class="modal-content">
+
+            <span class="close-modal" onclick="closeModal('modal6')">&times;</span>
+
+            <div class="modal-header"><h2>Big Data Analytics for Student Feedback Sentiment</h2></div>
+
+            <div class="modal-body">
+
+                <p>In this group hackathon project, I contributed to the development of a data-driven system designed to process and analyze large volumes of unstructured student feedback. The objective was to leverage Big Data techniques and Machine Learning to automate sentiment classification (Positive, Neutral, Negative).</p>
+
+                <h4>Key Technical Contributions</h4>
+
+                <ul>
+
+                    <li>Big Data Processing Pipeline: Engineered a data preprocessing pipeline using Python (noise removal, tokenization, stop-word filtering, stemming, lemmatization).</li>
+
+                    <li>Feature Engineering: Applied TF-IDF vectorization.</li>
+
+                    <li>Machine Learning Modeling: Trained Logistic Regression (89%), Random Forest (91%), and Support Vector Machine (SVM) which achieved the highest accuracy of 92%.</li>
+
+                    <li>Data Visualization & Reporting: Developed a dashboard using Matplotlib and Seaborn.</li>
+
+                    <li>Application Deployment: Built a GUI using Tkinter for real-time prediction.</li>
+
+                </ul>
+
+                <h4>Tech Stack</h4>
+
+                <p>Languages & Libraries: Python, Pandas, NumPy, Scikit-learn, NLTK.<br>Tools: Jupyter Notebook, Tkinter.</p>
+
+                <a href="https://drive.google.com/file/d/1D6V25sl75-GRbCmvcblBmwcihFR0of9p/view?usp=drive_link" target="_blank" class="modal-btn">View Project</a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- JS LINK -->
+
+    <script src="js/scripts.js"></script>
+
+
+
+    <!-- IN-PAGE SCRIPT FOR MODALS & SLIDESHOW -->
+
+    <script>
+
+        // --- MODAL FUNCTIONALITY ---
+
+        function openModal(id) {
+
+            document.getElementById(id).style.display = 'block';
+
+        }
+
+        function closeModal(id) {
+
+            document.getElementById(id).style.display = 'none';
+
+        }
+
+        // Close modal if user clicks outside content
+
+        window.onclick = function(event) {
+
+            if (event.target.classList.contains('modal')) {
+
+                event.target.style.display = 'none';
+
+            }
+
+        }
+
+
+
+        // --- SLIDESHOW FUNCTIONALITY ---
+
+        let slideIndex = 0;
+
+        const slides = document.querySelectorAll('.slide-img');
+
+        
+
+        function showSlides() {
+
+            // Hide all images
+
+            for (let i = 0; i < slides.length; i++) {
+
+                slides[i].classList.remove('active');
+
+            }
+
+            // Increment index
+
+            slideIndex++;
+
+            if (slideIndex > slides.length) { slideIndex = 1; }
+
+            // Show current image
+
+            slides[slideIndex - 1].classList.add('active');
+
+            // Change image every 3 seconds
+
+            setTimeout(showSlides, 3000); 
+
+        }
+
+
+
+        // Start slideshow if images exist
+
+        if(slides.length > 0) {
+
+            showSlides();
+
+        }
+
+    </script>
+
+</body>
+
+</html>

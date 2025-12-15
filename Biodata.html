@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biodata - Shanmuga Priya</title>
+    
+    <!-- Font Awesome (For Icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Google Fonts (Poppins, Cinzel, and Playfair Display) -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Cinzel:wght@700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <!-- LINK TO YOUR CSS FILE -->
+    <!-- NOTE: If your style.css is in a folder named 'css', keep it as "css/style.css". -->
+    <!-- If style.css is in the same folder as this HTML file, change it to "style.css" -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- PAGE SPECIFIC STYLES -->
+    <style>
+        /* --- Page Layout --- */
+        .biodata-section {
+            padding: 12rem 9% 5rem;
+            min-height: 100vh;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            font-family: 'Cinzel', serif;
+            color: var(--main-color);
+            margin-bottom: 3rem;
+            text-shadow: 0 0 10px rgba(0, 238, 255, 0.3);
+        }
+
+        /* --- 1. TOP SECTION: SPLIT LAYOUT --- */
+        .profile-container {
+            display: flex;
+            gap: 4rem;
+            margin-bottom: 6rem;
+            flex-wrap: wrap;
+        }
+
+        /* LEFT SIDE: PHOTO & PERSONAL INFO */
+        .profile-left {
+            flex: 1;
+            min-width: 350px;
+            background: rgba(11, 15, 25, 0.85); /* Glass BG */
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 1.5rem;
+            padding: 3rem;
+            text-align: center;
+            height: fit-content;
+            animation: slideLeft 1s ease forwards;
+        }
+
+        .profile-pic {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--main-color);
+            margin-bottom: 2rem;
+            box-shadow: 0 0 20px rgba(0, 238, 255, 0.3);
+        }
+
+        .info-list {
+            text-align: left;
+            margin-top: 2rem;
+        }
+
+        .info-item {
+            margin-bottom: 1.8rem; /* Increased spacing */
+            font-size: 1.3rem;     /* INCREASED FONT SIZE */
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            padding-bottom: 0.8rem;
+            color: #ddd;
+        }
+
+        .info-item strong {
+            color: var(--main-color);
+            display: block;
+            font-size: 1.1rem;      /* INCREASED FONT SIZE */
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+
+        /* RIGHT SIDE: ABOUT & TIMELINE */
+        .profile-right {
+            flex: 1.5;
+            min-width: 350px;
+            animation: slideRight 1s ease forwards;
+        }
+
+        .about-content {
+            background: rgba(11, 15, 25, 0.85);
+            padding: 2.5rem;
+            border-radius: 1.5rem;
+            border: 1px solid rgba(255,255,255,0.1);
+            margin-bottom: 3rem;
+            line-height: 1.8;
+            font-size: 1.4rem; /* INCREASED FONT SIZE */
+            text-align: justify;
+            font-family: 'Playfair Display', serif; /* New Font */
+        }
+
+        /* TIMELINE STYLES */
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+            border-left: 3px solid var(--main-color);
+            margin-left: 1rem;
+        }
+
+        .timeline-item {
+            margin-bottom: 3rem;
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -2.6rem;
+            top: 0.5rem;
+            width: 1.2rem;
+            height: 1.2rem;
+            background: var(--main-color);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--main-color);
+        }
+
+        .timeline-year {
+            font-size: 1rem;
+            color: var(--main-color);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            display: inline-block;
+            background: rgba(0, 238, 255, 0.1);
+            padding: 0.2rem 0.8rem;
+            border-radius: 4px;
+        }
+
+        .timeline-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-place {
+            font-size: 1.1rem;
+            color: rgba(255,255,255,0.7);
+            font-style: italic;
+        }
+
+        /* --- 2. LANGUAGES --- */
+        .languages-section {
+            margin-bottom: 6rem;
+            animation: fadeIn 1.5s ease forwards;
+        }
+
+        .skills-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 3rem;
+        }
+
+        .skill-card {
+            background: rgba(11, 15, 25, 0.85);
+            padding: 2rem;
+            border-radius: 1rem;
+            text-align: center;
+            width: 180px;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: 0.3s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--main-color);
+        }
+
+        .circle-progress {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: conic-gradient(var(--main-color) var(--percentage), #2a2a2a 0deg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            box-shadow: 0 0 15px rgba(0,0,0,0.5);
+        }
+
+        .circle-progress::before {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background: #0b0f19; /* Inner circle bg */
+            border-radius: 50%;
+        }
+
+        .percentage {
+            position: relative;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .skill-name {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: rgba(255,255,255,0.9);
+        }
+
+        /* --- 3. HOBBIES --- */
+        .hobbies-section {
+            margin-bottom: 6rem;
+            text-align: center;
+        }
+
+        .hobbies-container {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .hobby-card {
+            background: rgba(11, 15, 25, 0.85);
+            padding: 2rem 3rem;
+            border-radius: 1rem;
+            border: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            width: 200px;
+            transition: 0.3s;
+        }
+
+        .hobby-card:hover {
+            background: var(--main-color);
+            color: #000;
+            transform: scale(1.05);
+        }
+
+        .hobby-icon {
+            font-size: 3rem;
+            color: var(--main-color);
+            transition: 0.3s;
+        }
+
+        .hobby-card:hover .hobby-icon {
+            color: #000;
+        }
+
+        /* --- 4. EXPERIENCE (Moved Up) --- */
+        .experience-section {
+            background: rgba(255,255,255,0.05);
+            padding: 3rem;
+            border-radius: 1.5rem;
+            border-left: 5px solid var(--main-color);
+            margin-bottom: 6rem;
+            animation: slideInUp 1s ease forwards;
+        }
+
+        .experience-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            text-align: justify;
+        }
+
+        /* --- 5. TIMETABLE (Moved Down) --- */
+        .timetable-section {
+            margin-bottom: 6rem;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(11, 15, 25, 0.85);
+            border-radius: 1rem;
+            overflow: hidden;
+            min-width: 600px;
+            /* Added Outer Border */
+            border: 1px solid rgba(255,255,255,0.2); 
+        }
+
+        th, td {
+            padding: 1.5rem;
+            text-align: center;
+            /* Added Inner Borders */
+            border: 1px solid rgba(255,255,255,0.2); 
+        }
+
+        th {
+            background: rgba(0, 188, 212, 0.2);
+            color: var(--main-color);
+            font-size: 1.1rem;
+            text-transform: uppercase;
+        }
+
+        td {
+            font-size: 1rem;
+        }
+
+        tr:hover {
+            background: rgba(255,255,255,0.05);
+        }
+
+        .subject-code {
+            color: var(--main-color);
+            font-weight: 600;
+            display: block;
+            font-size: 0.9rem;
+        }
+
+        .tutorial-tag {
+            color: #ff00ff;
+            font-size: 0.8rem;
+            display: block;
+            margin-top: 0.2rem;
+        }
+
+        /* Animation Keyframes */
+        @keyframes slideLeft {
+            from { transform: translateX(-50px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        @keyframes slideRight {
+            from { transform: translateX(50px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        @keyframes slideInUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Responsive */
+        @media (max-width: 991px) {
+            .profile-container { flex-direction: column; }
+            .profile-left, .profile-right { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER / NAVIGATION BAR -->
+    <header class="header">
+        <a href="index.html" class="logo">My Professional Profile</a>
+        <i class="fas fa-bars" id="menu-icon"></i>
+        <nav class="navbar">
+            <a href="index.html">Home</a>
+            <a href="biodata.html" class="active">Biodata</a>
+            <a href="portfolio.html">Portfolio</a>
+            <a href="video.html">Video</a>
+            <a href="comments.html">Comments</a>
+        </nav>
+    </header>
+
+    <section class="biodata-section">
+        
+        <div class="section-header">
+            <h1>My Biodata</h1>
+        </div>
+
+        <!-- 1. TOP SECTION (Profile & About) -->
+        <div class="profile-container">
+            <!-- LEFT: Personal Info -->
+            <div class="profile-left">
+                <!-- IMPORTANT: Make sure this image exists in your images folder -->
+                <img src="images/profile2.jpeg" alt="Shanmuga Priya" class="profile-pic" onerror="this.src='https://via.placeholder.com/200'">
+                
+                <div class="info-list">
+                    <div class="info-item">
+                        <strong>Full Name</strong>
+                        SHANMUGA PRIYA D/O ANBUALAGAN
+                    </div>
+                    <div class="info-item">
+                        <strong>Date of Birth</strong>
+                        09/06/2003
+                    </div>
+                    <div class="info-item">
+                        <strong>Location</strong>
+                        Rawang, Selangor
+                    </div>
+                    <div class="info-item">
+                        <strong>Nationality / Race</strong>
+                        Malaysian / Indian
+                    </div>
+                    <div class="info-item">
+                        <strong>Marital Status</strong>
+                        Single
+                    </div>
+                    <div class="info-item">
+                        <strong>Education (Current)</strong>
+                        Bachelor of Information Technology with Honours (Multimedia Technology)
+                    </div>
+                    <div class="info-item">
+                        <strong>Email</strong>
+                        ShanmugaPriya03.anbu@gmail.com
+                    </div>
+                    <div class="info-item">
+                        <strong>Phone</strong>
+                        012-842 0039
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT: About & Timeline -->
+            <div class="profile-right">
+                <h2 class="section-title" style="text-align: left; margin-bottom: 1.5rem;">About Me</h2>
+                <div class="about-content">
+                    <p>I am an IT undergraduate majoring in Multimedia Technology with a strong focus on 3D animation, video editing, and technology-driven solutions. My background in mathematics allows me to approach design with a unique logical perspective ensuring that every visual I create is not just artistic, but precise and structured. I enjoy blending this analytical mindset with creativity, whether I am designing interactive visuals or solving complex technical problems. I am particularly eager to launch my career in the banking or IT industries, where I can contribute to innovative projects in a fast-paced environment. Additionally, my academic minor in Chinese (Mandarin) has equipped me with conversational proficiency, providing me with the tools to communicate effectively in diverse, cross-cultural teams.</p>
+                </div>
+
+                <h2 class="section-title" style="text-align: left; margin-bottom: 2rem;">Education History</h2>
+                <div class="timeline">
+                    <!-- Item 1 -->
+                    <div class="timeline-item">
+                        <span class="timeline-year">2023 - Current</span>
+                        <h3 class="timeline-title">Bachelor of Information Technology with Honours</h3>
+                        <p class="timeline-place">UMSKAL (Multimedia Technology)</p>
+                    </div>
+
+                    <!-- Item 2 -->
+                    <div class="timeline-item">
+                        <span class="timeline-year">2021 - 2023</span>
+                        <h3 class="timeline-title">STPM</h3>
+                        <p class="timeline-place">SMK KEPONG & Kolej Tingkatan Enam Taman Selayang</p>
+                    </div>
+
+                    <!-- Item 3 -->
+                    <div class="timeline-item">
+                        <span class="timeline-year">2016 - 2020</span>
+                        <h3 class="timeline-title">SPM</h3>
+                        <p class="timeline-place">SMK SELAYANG BHARU</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. LANGUAGES -->
+        <div class="languages-section">
+            <h2 class="section-title">Languages</h2>
+            <div class="skills-container">
+                <!-- Malay -->
+                <div class="skill-card">
+                    <div class="circle-progress" style="--percentage: 100%;">
+                        <span class="percentage">100%</span>
+                    </div>
+                    <h3 class="skill-name">Malay</h3>
+                </div>
+
+                <!-- English -->
+                <div class="skill-card">
+                    <div class="circle-progress" style="--percentage: 100%;">
+                        <span class="percentage">100%</span>
+                    </div>
+                    <h3 class="skill-name">English</h3>
+                </div>
+
+                <!-- Tamil -->
+                <div class="skill-card">
+                    <div class="circle-progress" style="--percentage: 100%;">
+                        <span class="percentage">100%</span>
+                    </div>
+                    <h3 class="skill-name">Tamil</h3>
+                </div>
+
+                <!-- Cambridge English -->
+                <div class="skill-card">
+                    <div class="circle-progress" style="--percentage: 80%;">
+                        <span class="percentage">80%</span>
+                    </div>
+                    <h3 class="skill-name">Cambridge English</h3>
+                </div>
+
+                <!-- Mandarin -->
+                <div class="skill-card">
+                    <div class="circle-progress" style="--percentage: 50%;">
+                        <span class="percentage">50%</span>
+                    </div>
+                    <h3 class="skill-name">Mandarin</h3>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. HOBBIES -->
+        <div class="hobbies-section">
+            <h2 class="section-title">My Hobbies</h2>
+            <div class="hobbies-container">
+                <div class="hobby-card">
+                    <i class="fas fa-birthday-cake hobby-icon"></i>
+                    <h3>Baking</h3>
+                </div>
+                <div class="hobby-card">
+                    <i class="fas fa-cube hobby-icon"></i>
+                    <h3>Modelling Character</h3>
+                </div>
+                <div class="hobby-card">
+                    <i class="fas fa-plane-departure hobby-icon"></i>
+                    <h3>Going Out</h3>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. EXPERIENCE (Moved Up) -->
+        <div class="experience-section">
+            <h2 class="section-title">Experience</h2>
+            <div class="experience-text">
+                During my academic breaks, I developed a strong foundation in financial administration by managing petty cash and billing for my family’s business. Additionally, I took on significant leadership roles at university as a Protocol Committee Member, honing my ability to organize large-scale programs under pressure. Complementing these leadership and administrative strengths is my technical versatility; I am adept at troubleshooting and resolving complex issues across various creative and development platforms, including Blender, the Adobe Creative Suite (Photoshop, Premiere, Animate, Dreamweaver), and programming environments such as Eclipse, VS Code, and XAMPP.
+            </div>
+        </div>
+
+        <!-- 5. TIMETABLE (Moved Down) -->
+        <div class="timetable-section">
+            <h2 class="section-title">My Class Timetable (SEM 1 2025/2026)</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Day</th>
+                        <th>Subject</th>
+                        <th>Time</th>
+                        <th>Venue</th>
+                        <th>Lecturer</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Monday -->
+                    <tr>
+                        <td>MONDAY</td>
+                        <td><span class="subject-code">IP00203</span> ARTIFICIAL INTELLIGENCE</td>
+                        <td>10 AM - 12 PM</td>
+                        <td>VDI LAB</td>
+                        <td>DR ALISAH</td>
+                    </tr>
+                    <!-- Tuesday 1 -->
+                    <tr>
+                        <td rowspan="4">TUESDAY</td>
+                        <td><span class="subject-code">IM32303</span> COMPUTER GRAPHICS</td>
+                        <td>8 AM - 10 AM</td>
+                        <td>PODIUM A</td>
+                        <td>DR WAN NOORAISHYA</td>
+                    </tr>
+                    <!-- Tuesday 2 -->
+                    <tr>
+                        <td><span class="subject-code">IM32303</span> COMPUTER GRAPHICS <span class="tutorial-tag">(TUTORIAL)</span></td>
+                        <td>10.30 AM - 12 PM</td>
+                        <td>E-COM LAB</td>
+                        <td>DR WAN NOORAISHYA</td>
+                    </tr>
+                    <!-- Tuesday 3 -->
+                    <tr>
+                        <td><span class="subject-code">IT32503</span> CYBER SECURITY</td>
+                        <td>2 PM - 4 PM</td>
+                        <td>PODIUM C</td>
+                        <td>DR AINNUR</td>
+                    </tr>
+                    <!-- Tuesday 4 -->
+                    <tr>
+                        <td><span class="subject-code">IT32503</span> CYBER SECURITY <span class="tutorial-tag">(TUTORIAL)</span></td>
+                        <td>4 PM - 5 PM</td>
+                        <td>PODIUM C</td>
+                        <td>DR AINNUR</td>
+                    </tr>
+                    <!-- Wednesday -->
+                    <tr>
+                        <td>WEDNESDAY</td>
+                        <td><span class="subject-code">IT32603</span> AUGMENTED REALITY</td>
+                        <td>8 AM - 10 AM</td>
+                        <td>PODIUM A</td>
+                        <td>SIR RYAN</td>
+                    </tr>
+                    <!-- Thursday 1 -->
+                    <tr>
+                        <td rowspan="2">THURSDAY</td>
+                        <td><span class="subject-code">IM22503</span> MULTIMEDIA WEB PROGRAMMING <span class="tutorial-tag">(LECTURE & TUTORIAL)</span></td>
+                        <td>9 AM - 12 PM</td>
+                        <td>MENARA 8A</td>
+                        <td>DR FARAHA</td>
+                    </tr>
+                    <!-- Thursday 2 -->
+                    <tr>
+                        <td><span class="subject-code">IT32603</span> AUGMENTED REALITY</td>
+                        <td>2 PM - 4 PM</td>
+                        <td>E-COM LAB</td>
+                        <td>SIR RYAN</td>
+                    </tr>
+                    <!-- Friday -->
+                    <tr>
+                        <td>FRIDAY</td>
+                        <td colspan="4" style="color: #00ff00; font-weight: bold;">NO CLASS</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </section>
+
+    <!-- JS LINK -->
+    <!-- Ensure your script.js is linked correctly -->
+    <script src="js/scripts.js"></script>
+</body>
+</html>
